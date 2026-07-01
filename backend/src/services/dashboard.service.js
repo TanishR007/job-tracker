@@ -1,4 +1,5 @@
-import { getUserApplications } from "../repositories/dashboard.repository.js";
+import { getUserApplications, getStatusDistribution, getMonthlyApplications } 
+from "../repositories/dashboard.repository.js";
 
 export const getStats =
 async (userId) => {
@@ -78,8 +79,7 @@ async (userId) => {
 
 export const getAnalytics = async (userId) => {
 
-    const applications =
-        await getUserApplications(userId);
+    const applications = await getUserApplications(userId);
 
     // Status Distribution
 
@@ -92,12 +92,12 @@ export const getAnalytics = async (userId) => {
 
     });
 
-    const statusDistribution =
-        Object.entries(statusCounts)
-            .map(([status, count]) => ({
-                status,
-                count
-            }));
+    const statusDistribution = Object.entries(statusCounts)
+        .map(([status, count]) => ({
+            status,
+            count
+        }));
+
 
     // Monthly Applications
 
@@ -105,28 +105,57 @@ export const getAnalytics = async (userId) => {
 
     applications.forEach((app) => {
 
-        const month =
-            new Date(app.applied_date)
-            .toLocaleString(
-                "default",
-                { month: "short" }
-            );
+        const date = new Date(app.applied_date);
 
-        monthlyCounts[month] =
-            (monthlyCounts[month] || 0) + 1;
+        const key = `${date.getFullYear()}-${date.getMonth()}`;
+
+        if (!monthlyCounts[key]) {
+
+            monthlyCounts[key] = {
+
+                month: date.toLocaleString(
+                    "default",
+                    {
+                        month: "short"
+                    }
+                ),
+
+                monthNumber: date.getMonth(),
+
+                year: date.getFullYear(),
+
+                count: 0
+
+            };
+
+        }
+
+        monthlyCounts[key].count++;
 
     });
 
-    const monthlyApplications =
-        Object.entries(monthlyCounts)
-            .map(([month, count]) => ({
-                month,
-                count
-            }));
+    const monthlyApplications = Object.values(monthlyCounts)
+        .sort((a, b) => {
+
+            if (a.year !== b.year) {
+                return a.year - b.year;
+            }
+
+            return a.monthNumber - b.monthNumber;
+
+        })
+        .map(({ month, count }) => ({
+            month,
+            count
+        }));
+
 
     return {
+
         statusDistribution,
+
         monthlyApplications
+
     };
 
 };

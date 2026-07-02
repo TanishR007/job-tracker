@@ -24,6 +24,11 @@ const Sidebar = () => {
         {
             name: "Resume Match",
             path: "/resume-match"
+        },
+
+        {
+            name: "Kanban",
+            path: "/kanban"
         }
 
     ];

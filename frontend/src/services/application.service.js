@@ -19,3 +19,19 @@ export const deleteApplication = async (id) => {
     const response = await api.delete(`/applications/${id}`);
     return response.data;
 };
+
+export const updateApplicationStatus = async (
+    id,
+    status
+) => {
+
+    const response = await api.patch(
+        `/applications/${id}/status`,
+        {
+            status
+        }
+    );
+
+    return response.data;
+
+};

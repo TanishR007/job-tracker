@@ -5,6 +5,7 @@ import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./components/common/ProtectedRoute.jsx";
 import Applications from "./pages/Applications.jsx";
 import Analytics from "./pages/Analytics.jsx";
+import Kanban from "./pages/Kanban.jsx";
 
 function App() {
     return (
@@ -42,6 +43,14 @@ function App() {
                 element={
                     <ProtectedRoute>
                         <Analytics />
+                    </ProtectedRoute>
+                }
+            />
+            <Route 
+                path="/kanban"
+                element={
+                    <ProtectedRoute>
+                        <Kanban />
                     </ProtectedRoute>
                 }
             />
